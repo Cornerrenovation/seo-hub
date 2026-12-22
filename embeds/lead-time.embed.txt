@@ -1,0 +1,130 @@
+<style>
+#answer-page,#answer-page *{box-sizing:border-box}
+#answer-page{--bg:#fff;--fg:#1c1c1c;--mut:#6b645b;--line:#e3ddd3;--soft:#f6f4f0}
+#answer-page{margin:0;background:var(--bg);color:var(--fg);font:16px/24px Switzer,"Helvetica Neue",Arial,sans-serif}
+#answer-page{max-width:920px;margin:auto;padding:24px 16px 64px}
+#answer-page .breadcrumb{font-size:14px;line-height:20px;color:var(--mut);margin:0 0 20px}
+#answer-page .breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#answer-page .breadcrumb li+li::before{content:"/";margin-right:6px;color:var(--line)}
+#answer-page .breadcrumb a{color:inherit}
+#answer-page h1{font-size:clamp(32px,6vw,56px);line-height:1.1;font-weight:400;margin:0 0 16px}
+#answer-page h2{font-size:31.5px;line-height:1.2;font-weight:400;margin:56px 0 16px}
+#answer-page h3{font-size:22px;line-height:1.3;font-weight:500;margin:32px 0 12px}
+#answer-page p{margin:0 0 16px}
+#answer-page .lead{font-size:20px;line-height:30px;max-width:720px}
+#answer-page a{color:var(--fg)}
+#answer-page img{max-width:100%;height:auto;display:block}
+#answer-page figure{margin:24px auto;max-width:432px}
+#answer-page figcaption{font-size:14px;line-height:20px;color:var(--mut);margin-top:8px}
+#answer-page .hero-media{max-width:720px;margin:24px auto 0}
+#answer-page .hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+#answer-page .ui-button{display:inline-block;border:1px solid var(--fg);background:#fff;color:var(--fg);padding:12px 24px;margin:0 12px 12px 0;font:500 14px/20px Switzer,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+#answer-page .ui-button:hover,#answer-page .ui-button.is-dark{background:#303030;border-color:#303030;color:#fff}
+#answer-page .cta{margin:24px 0 0}
+#answer-page .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .glance p{margin:0;font-size:15px;line-height:22px}
+#answer-page .glance strong{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+#answer-page ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+#answer-page ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px}
+#answer-page ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--fg);border-radius:50%;text-align:center;font-size:14px;line-height:26px}
+#answer-page .compare{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;margin:0 0 16px}
+#answer-page .compare th,#answer-page .compare td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+#answer-page .compare th{font-weight:500}
+#answer-page .project{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--soft);padding:24px;margin:32px 0}
+#answer-page .project figure{margin:0;max-width:none}
+#answer-page .project p{margin:0 0 12px}
+#answer-page .project h3{margin-top:0}
+#answer-page .reviews-block{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0 8px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .corner-reviews{text-align:center}
+#answer-page .corner-reviews img{height:18px;width:auto;margin:0 auto 12px}
+#answer-page .corner-reviews p{margin:0;font-size:15px;line-height:22px}
+#answer-page .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+#answer-page .faq summary{cursor:pointer}
+#answer-page .faq summary h3{display:inline;font-size:17px;line-height:24px;font-weight:500;margin:0}
+#answer-page .faq details p{margin:12px 0 4px}
+#answer-page .related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;padding:0;margin:16px 0 0}
+#answer-page .related a{display:block;border:1px solid var(--line);padding:14px 16px;text-decoration:none;font-size:15px;line-height:22px}
+#answer-page .related a:hover{background:var(--soft)}
+#answer-page .band{background:var(--soft);padding:32px 24px;margin:56px 0 0;text-align:center}
+#answer-page .band h2{margin-top:0}
+@media (max-width:640px){#answer-page h2{font-size:26px;margin-top:44px}
+#answer-page .glance,#answer-page .reviews-block,#answer-page .related,#answer-page .project{grid-template-columns:1fr}
+#answer-page .lead{font-size:18px;line-height:27px}
+}
+@media (max-width:640px){#answer-page .compare thead{display:none}
+#answer-page .compare tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+#answer-page .compare td{display:block;padding:2px 0;border:0}
+#answer-page .compare td::before{content:attr(data-label);display:block;font-weight:500;color:var(--mut);font-size:13px;line-height:18px}
+}
+@media (max-width:640px){#answer-page .hero-media.is-portrait img{aspect-ratio:3/4}
+}
+#answer-page .more{list-style:none;padding:0;margin:0}
+#answer-page .more a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+/* against the site's own stylesheet */
+#answer-page{padding-top:128px}#answer-page h1,#answer-page h2,#answer-page h3{color:var(--fg);max-width:none;letter-spacing:normal}
+#answer-page p a,#answer-page li a,#answer-page td a{text-decoration:underline;text-underline-offset:2px}#answer-page .related a,#answer-page .more a,#answer-page .breadcrumb a{text-align:left;text-decoration:none}
+#answer-page .breadcrumb li{padding:0;margin:0}#answer-page .ic label{font-weight:400;margin:0}#answer-page .corner-reviews{width:auto;max-width:none;padding:0;margin:0}#answer-page .corner-reviews p{width:auto;max-width:none;color:var(--fg)}#answer-page .corner-reviews img{height:18px;width:auto;margin:0 auto 12px;padding:0}#answer-page .reviews-block{height:auto;max-width:none;width:auto}#answer-page button.ui-button{background:#fff;color:var(--fg)}#answer-page button.ui-button:hover{background:#303030;color:#fff}
+@media (max-width:640px){#answer-page{padding-top:116px}}
+</style>
+<main id="answer-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://cornerrenovation.com/">Corner</a></li><li><a href="https://cornerrenovation.com/how-it-works">How it works</a></li><li>Lead time</li></ol></nav>
+  <header class="article-hero">
+    <h1>How long from order to delivery?</h1>
+    <p class="lead">About 3 months by sea, or about 8 weeks by air, from order to delivery. The clock starts the day your design is final and you place the order, and stops at your door. The design phase comes before that, and its length depends on how fast the decisions are made.</p>
+    <div class="cta"><a class="ui-button is-dark" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a><a class="ui-button" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a></div>
+    <div class="glance">
+      <p><strong>About 3 months by sea</strong>From the day the design is final to delivery at your address.</p><p><strong>About 8 weeks by air</strong>Production about four weeks; the rest is checks and transit.</p><p><strong>Shipping included</strong>The US estimate includes freight and duties to your door.</p>
+    </div>
+    <figure class="hero-media is-portrait"><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f495f4ecf3f91d4ddbb00_6ad7959ce309e5ea17dcafc1_image%2520214%2520(4).webp" alt="The island brings the sink and a generous prep surface together, with walnut cabinetry continuing along the opposite wall" width="1800" height="2600" loading="eager" fetchpriority="high"><figcaption>Walnut cabinetry and a stone island, Scandinavian Walnut Kitchen in Charlestown</figcaption></figure>
+  </header>
+  <article class="article-body">
+    <h2 id="stages">How long from order to delivery, stage by stage?</h2>
+    <p>The clock starts when the design, technical drawings, materials and appliance details are all final and the project moves into production. The same window is on our <a href="https://cornerrenovation.com/delivery-shipping">delivery and shipping</a> page.</p>
+    <ol class="steps">
+      <li><strong>Design and approval.</strong> As long as your decisions take, and that is the part you control. An estimate, a consultation, then a design deposit stage with <a href="https://cornerrenovation.com/materials-sample">samples</a>, a layout and 3D renders. Then design finalization and the final dimensions; the steps are on <a href="https://cornerrenovation.com/how-it-works">how it works</a>. Appliance models must be final before production, so choosing them early moves the start date forward.</li>
+      <li><strong>Production.</strong> About four weeks.</li>
+      <li><strong>Quality control, pre-assembly checks and packaging.</strong> Every order goes through them before it is packed.</li>
+      <li><strong>Shipping and delivery</strong> to the project address. By sea, the whole run from the day the design is final is about 3 months. By air, about 8 weeks.</li>
+    </ol>
+    <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49a7f8b7020d4a504fa8_68e616d291bc71658ce0c847_DSC_0501%25201%2520(1).webp" alt="A panel-ready refrigerator stands open behind a white gloss front that matches the cabinetry" width="1800" height="2700" loading="lazy"><figcaption>The appliance models were fixed before production started, Schaumburg</figcaption></figure>
+    <h2 id="faster">Can delivery be faster, and what moves the date?</h2>
+    <p>Yes. Sea is the default and costs less: about 3 months from the day the design is final. Air freight brings it to about 8 weeks. If timing matters, we price air separately and show it as an option in your estimate: two dates against two prices.</p>
+    <p>Whichever way it ships, four things move the date: the project scope, the production schedule, the shipping method and where it is delivered. With a fixed installation window or construction deadline, we review the schedule before production begins and confirm whether standard or expedited shipping fits.</p>
+    <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f496370bf9873b7ba138a_6aa4489cfad251115e8bd36f_image%2520280.webp" alt="The island separates the kitchen from the dining area while keeping the open-plan space connected" width="1700" height="2361" loading="lazy"><figcaption>Dark oak island and stools, Japandi Dark Oak Kitchen in Bulgaria</figcaption></figure>
+    <h2 id="order-by">When must I order for my construction date?</h2>
+    <p>Count back from the day the installer needs the boxes. About 3 months by sea, or about 8 weeks by air, gives the date the design has to be final. Your design time sits before that. For a kitchen that installs on June 1, the design is final by about March 1 by sea, or early April by air.</p>
+    <p>You get the date after you approve and place the order: production starts, and we send you the estimated delivery date from the manufacturer. We pledge to get your cabinetry to you on that agreed date, so the installation stays on schedule.</p>
+    <p>The estimate is the first step of the process, and the design starts from it.</p>
+    <div class="cta"><a class="ui-button" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a></div>
+    <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49a5f8b7020d4a504f7d_68e6146c49aa12c84bd5c3e0_DSC_0532%25201.webp" alt="White gloss cabinets, a dark veined Dekton countertop on the island and a run of fluted-glass upper cabinets" width="1800" height="2700" loading="lazy"><figcaption>The Schaumburg kitchen: white gloss fronts and a Dekton island</figcaption></figure>
+    <h2 id="door">Where does it ship from, and what happens at the door?</h2>
+    <p>The cabinets are made through partner facilities in Ukraine and Poland, with components from European suppliers. For US projects, standard shipping is included in the estimate: freight, duties, tariffs, brokerage and import costs, so the estimate is the price delivered to your door. We handle everything between the European port and your project or construction address, customs included. There is nothing for you to clear. Outside the US, see <a href="https://cornerrenovation.com/global-delivery">global delivery</a>.</p>
+    <p>All parts of your kitchen arrive together, ready for installation. Before that day, we walk you and your contractor through the installation on a call. Inspect the boxes on arrival and send us a photo of anything damaged or missing; we arrange the replacement. Stone comes last: a local fabricator measures the installed cabinets and returns with the countertop and backsplash, often in about 2 to 3 weeks. More on <a href="/installation">who installs the kitchen</a> and <a href="/countertops">countertops</a>.</p>
+    <div class="project">
+      <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49a6f8b7020d4a504f93_68e6148eb4fc5f94b3b659ef_DSC_0528%25201.webp" alt="Built-in ovens set into white gloss tall cabinets, with a lit fluted-glass display column at the end of the run" width="1800" height="2700" loading="lazy"></figure>
+      <div><h3>Minimalist Kitchen in Schaumburg, Illinois</h3><p>The homeowners wanted the refrigerator to read as cabinetry, so the panel-ready models were chosen at the outset. The cabinets were built to their measurements. Appliance models must be final before production, so that early choice is what started the clock. The Dekton countertop came after the cabinets, the way stone is handled on US projects.</p><p><a href="https://cornerrenovation.com/projects/minimalist-kitchen-in-schaumburg-il">See the project</a></p></div>
+    </div>
+    <div class="reviews-block">
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e859da97f8766461051d_gstars.svg" loading="lazy" alt="Five stars on Google" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"Corner's team is professional, meticulous in every detail, and kept us in the loop throughout the process."</p></div>
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e85905e932df3735c897_hstars.svg" loading="lazy" alt="Five stars on Houzz" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"I highly recommend Corner for their high-quality service and eco-friendly approach."</p></div>
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e8595b57fb0556d7fc85_yelp-stars.svg" loading="lazy" alt="Five stars on Yelp" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"We absolutely adore our new kitchen and gladly recommend CORNER to anyone seeking exceptional results."</p></div>
+    </div>
+    <h2 id="faq">Questions people ask next</h2>
+    <div class="faq">
+      <details><summary><h3>Do you deliver outside the US, and is the lead time the same?</h3></summary><p>Yes, Corner ships internationally. The method, the lead time and the cost depend on the location, order size and schedule. <a href="https://cornerrenovation.com/global-delivery">Global delivery</a> has the details.</p></details><details><summary><h3>Can delivery be sped up, and what does air freight cost?</h3></summary><p>Yes. Air freight brings the total to about 8 weeks instead of about 3 months. Sea is the default and costs less; when timing matters, air is priced separately and shown as an option in your estimate.</p></details><details><summary><h3>When must I order so the kitchen arrives for my construction date?</h3></summary><p>Count back about 3 months by sea or about 8 weeks by air from the day your installer needs the cabinets. That is when the design must be final. With a fixed installation window, we review the schedule before production begins and confirm which shipping method fits.</p></details><details><summary><h3>Is shipping included in the price?</h3></summary><p>Yes, for US projects. Standard shipping is included in the estimate and covers delivery to the project address. Duties and import costs are in it, so the estimate is the price delivered to your door. Installation, stone countertops and appliances are separate.</p></details><details><summary><h3>Can you guarantee a delivery date?</h3></summary><p>After you place the order, we send you the estimated delivery date from the manufacturer and pledge to deliver the cabinetry on that agreed date. The date is set per project, since scope, production schedule, shipping method and location all affect it.</p></details>
+    </div>
+    <section class="band">
+      <h2>The estimate is step one</h2>
+      <p>Everything is counted from one day: the day your design is final. Start with the estimate, then book a meeting to walk through your timeline.</p>
+      <div class="cta"><a class="ui-button is-dark" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a><a class="ui-button" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a></div>
+    </section>
+    <h2>Read more</h2>
+    <ul class="more"><li><a href="https://cornerrenovation.com/blog/when-to-order-kitchen-cabinets">When to order kitchen cabinets</a></li><li><a href="https://cornerrenovation.com/blog/kitchen-cabinet-delivery-planning">Plan the delivery around your renovation</a></li><li><a href="https://cornerrenovation.com/blog/how-long-does-a-kitchen-remodel-take">How long a kitchen remodel takes</a></li></ul>
+    <h2>Related questions</h2>
+    <ul class="related">
+      <li><a href="/installation">Who installs the kitchen?</a></li><li><a href="/samples">Can I get samples first?</a></li><li><a href="/countertops">Do you supply countertops?</a></li><li><a href="/showroom">Is there a showroom?</a></li><li><a href="/pricing">How is the price built?</a></li>
+    </ul>
+  </article>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://cornerrenovation.com/lead-time#faq", "mainEntity": [{"@type": "Question", "name": "Do you deliver outside the US, and is the lead time the same?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, Corner ships internationally. The method, the lead time and the cost depend on the location, order size and schedule. Global delivery has the details."}}, {"@type": "Question", "name": "Can delivery be sped up, and what does air freight cost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Air freight brings the total to about 8 weeks instead of about 3 months. Sea is the default and costs less; when timing matters, air is priced separately and shown as an option in your estimate."}}, {"@type": "Question", "name": "When must I order so the kitchen arrives for my construction date?", "acceptedAnswer": {"@type": "Answer", "text": "Count back about 3 months by sea or about 8 weeks by air from the day your installer needs the cabinets. That is when the design must be final. With a fixed installation window, we review the schedule before production begins and confirm which shipping method fits."}}, {"@type": "Question", "name": "Is shipping included in the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for US projects. Standard shipping is included in the estimate and covers delivery to the project address. Duties and import costs are in it, so the estimate is the price delivered to your door. Installation, stone countertops and appliances are separate."}}, {"@type": "Question", "name": "Can you guarantee a delivery date?", "acceptedAnswer": {"@type": "Answer", "text": "After you place the order, we send you the estimated delivery date from the manufacturer and pledge to deliver the cabinetry on that agreed date. The date is set per project, since scope, production schedule, shipping method and location all affect it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Corner", "item": "https://cornerrenovation.com/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "https://cornerrenovation.com/how-it-works"}, {"@type": "ListItem", "position": 3, "name": "Lead time", "item": "https://cornerrenovation.com/lead-time"}]}</script>

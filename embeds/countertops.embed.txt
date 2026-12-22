@@ -1,0 +1,148 @@
+<style>
+#answer-page,#answer-page *{box-sizing:border-box}
+#answer-page{--bg:#fff;--fg:#1c1c1c;--mut:#6b645b;--line:#e3ddd3;--soft:#f6f4f0}
+#answer-page{margin:0;background:var(--bg);color:var(--fg);font:16px/24px Switzer,"Helvetica Neue",Arial,sans-serif}
+#answer-page{max-width:920px;margin:auto;padding:24px 16px 64px}
+#answer-page .breadcrumb{font-size:14px;line-height:20px;color:var(--mut);margin:0 0 20px}
+#answer-page .breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#answer-page .breadcrumb li+li::before{content:"/";margin-right:6px;color:var(--line)}
+#answer-page .breadcrumb a{color:inherit}
+#answer-page h1{font-size:clamp(32px,6vw,56px);line-height:1.1;font-weight:400;margin:0 0 16px}
+#answer-page h2{font-size:31.5px;line-height:1.2;font-weight:400;margin:56px 0 16px}
+#answer-page h3{font-size:22px;line-height:1.3;font-weight:500;margin:32px 0 12px}
+#answer-page p{margin:0 0 16px}
+#answer-page .lead{font-size:20px;line-height:30px;max-width:720px}
+#answer-page a{color:var(--fg)}
+#answer-page img{max-width:100%;height:auto;display:block}
+#answer-page figure{margin:24px auto;max-width:432px}
+#answer-page figcaption{font-size:14px;line-height:20px;color:var(--mut);margin-top:8px}
+#answer-page .hero-media{max-width:720px;margin:24px auto 0}
+#answer-page .hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%}
+#answer-page .ui-button{display:inline-block;border:1px solid var(--fg);background:#fff;color:var(--fg);padding:12px 24px;margin:0 12px 12px 0;font:500 14px/20px Switzer,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+#answer-page .ui-button:hover,#answer-page .ui-button.is-dark{background:#303030;border-color:#303030;color:#fff}
+#answer-page .cta{margin:24px 0 0}
+#answer-page .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .glance p{margin:0;font-size:15px;line-height:22px}
+#answer-page .glance strong{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+#answer-page ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+#answer-page ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px}
+#answer-page ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--fg);border-radius:50%;text-align:center;font-size:14px;line-height:26px}
+#answer-page .compare{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;margin:0 0 16px}
+#answer-page .compare th,#answer-page .compare td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+#answer-page .compare th{font-weight:500}
+#answer-page .project{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--soft);padding:24px;margin:32px 0}
+#answer-page .project figure{margin:0;max-width:none}
+#answer-page .project p{margin:0 0 12px}
+#answer-page .project h3{margin-top:0}
+#answer-page .reviews-block{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0 8px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .corner-reviews{text-align:center}
+#answer-page .corner-reviews img{height:18px;width:auto;margin:0 auto 12px}
+#answer-page .corner-reviews p{margin:0;font-size:15px;line-height:22px}
+#answer-page .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+#answer-page .faq summary{cursor:pointer}
+#answer-page .faq summary h3{display:inline;font-size:17px;line-height:24px;font-weight:500;margin:0}
+#answer-page .faq details p{margin:12px 0 4px}
+#answer-page .related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;padding:0;margin:16px 0 0}
+#answer-page .related a{display:block;border:1px solid var(--line);padding:14px 16px;text-decoration:none;font-size:15px;line-height:22px}
+#answer-page .related a:hover{background:var(--soft)}
+#answer-page .band{background:var(--soft);padding:32px 24px;margin:56px 0 0;text-align:center}
+#answer-page .band h2{margin-top:0}
+@media (max-width:640px){#answer-page h2{font-size:26px;margin-top:44px}
+#answer-page .glance,#answer-page .reviews-block,#answer-page .related,#answer-page .project{grid-template-columns:1fr}
+#answer-page .lead{font-size:18px;line-height:27px}
+}
+@media (max-width:640px){#answer-page .compare thead{display:none}
+#answer-page .compare tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+#answer-page .compare td{display:block;padding:2px 0;border:0}
+#answer-page .compare td::before{content:attr(data-label);display:block;font-weight:500;color:var(--mut);font-size:13px;line-height:18px}
+}
+@media (max-width:640px){#answer-page .hero-media.is-portrait img{aspect-ratio:3/4}
+}
+#answer-page .more{list-style:none;padding:0;margin:0}
+#answer-page .more a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+/* against the site's own stylesheet */
+#answer-page{padding-top:128px}#answer-page h1,#answer-page h2,#answer-page h3{color:var(--fg);max-width:none;letter-spacing:normal}
+#answer-page p a,#answer-page li a,#answer-page td a{text-decoration:underline;text-underline-offset:2px}#answer-page .related a,#answer-page .more a,#answer-page .breadcrumb a{text-align:left;text-decoration:none}
+#answer-page .breadcrumb li{padding:0;margin:0}#answer-page .ic label{font-weight:400;margin:0}#answer-page .corner-reviews{width:auto;max-width:none;padding:0;margin:0}#answer-page .corner-reviews p{width:auto;max-width:none;color:var(--fg)}#answer-page .corner-reviews img{height:18px;width:auto;margin:0 auto 12px;padding:0}#answer-page .reviews-block{height:auto;max-width:none;width:auto}#answer-page button.ui-button{background:#fff;color:var(--fg)}#answer-page button.ui-button:hover{background:#303030;color:#fff}
+@media (max-width:640px){#answer-page{padding-top:116px}}
+</style>
+<main id="answer-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://cornerrenovation.com/">Corner</a></li><li><a href="https://cornerrenovation.com/how-it-works">How it works</a></li><li>Countertops</li></ol></nav>
+  <header class="article-hero">
+    <h1>Do you supply countertops, or do I source them locally?</h1>
+    <p class="lead">Stone is sourced locally: we connect you with a fabricator near you, who measures the installed cabinets and fits the top. We supply countertops in stainless steel and two laminates, FENIX and ARPA; they come with the cabinets.</p>
+    <div class="cta"><a class="ui-button is-dark" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a><a class="ui-button" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a></div>
+    <div class="glance">
+      <p><strong>Stone: local</strong>A local fabricator measures the installed cabinets and cuts the top to them.</p>
+      <p><strong>From Corner: three surfaces</strong>Stainless steel and two laminates, FENIX and ARPA, ship with the cabinets.</p>
+      <p><strong>Not in the kitchen price</strong>Stone is quoted by the fabricator; a steel or laminate top from Corner is quoted with the cabinets.</p>
+    </div>
+    <figure class="hero-media is-portrait"><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f498d255475b7e05f6261_69fe450b9ca1b33b678221db_image%252086%2520(2).webp" alt="Deep blue base cabinets under a white veined Dekton countertop, with a brass faucet at the sink and garden windows behind" width="1800" height="2600" loading="eager" fetchpriority="high"><figcaption>Pacific Palisades Japandi Kitchen with Curved Island: a white Dekton countertop on deep blue cabinets.</figcaption></figure>
+  </header>
+  <article class="article-body">
+    <h2 id="how">How does the countertop happen after the cabinets are in?</h2>
+    <p>Stone is cut to the finished kitchen. A slab cut abroad before your cabinets stand in the room would be cut blind. The countertop is the last trade in. Four steps:</p>
+    <ol class="steps">
+      <li>Your contractor installs the cabinets from our drawings and installation guides.</li>
+      <li>The fabricator comes to the house and measures (templates) the installed cabinets.</li>
+      <li>The shop cuts the countertop and the backsplash to those measurements.</li>
+      <li>The fabricator returns and installs them, often about 2 to 3 weeks after measuring.</li>
+    </ol>
+    <p>Choose the stone during the design stage, even though the slab is cut later. Materials and appliance details are approved with the design before production starts. If stone timing affects the schedule, we plan the <a href="https://cornerrenovation.com/delivery-shipping">delivery date</a> around it.</p>
+    <h2 id="which">Which countertops does Corner supply, and which are sourced locally?</h2>
+    <p>Two groups. Steel and laminate come from us; stone comes from a shop near you. More on each surface on our <a href="https://cornerrenovation.com/materials-sample">materials page</a>.</p>
+    <ul>
+      <li><strong>Stainless steel, from Corner.</strong> Total resistance to water and heat. Over time it takes a soft patina of fine scratches instead of staining or chipping.</li>
+      <li><strong>FENIX and ARPA laminates, from Corner.</strong> Thin, hard laminates that look like stone or a plain color, warm to the touch and lighter than a slab.</li>
+      <li><strong>Dekton and quartz such as Silestone, local.</strong> Dekton is a very dense slab made under heat and pressure that shrugs off heat, scratches and stains. Silestone is natural quartz bound with resin, for an even color and veining.</li>
+      <li><strong>Natural stone and quartzite, local.</strong> Through a local stone fabricator. A San Mateo kitchen pairs sage green cabinets with Jade Green quartzite.</li>
+    </ul>
+    <table class="compare"><thead><tr><th>Who does what</th><th>Stainless steel, FENIX, ARPA</th><th>Stone: Dekton, quartz, quartzite, natural stone</th></tr></thead><tbody>
+      <tr><td data-label="Who does what">Who supplies it</td><td data-label="Stainless steel, FENIX, ARPA">Corner, with the cabinets</td><td data-label="Stone: Dekton, quartz, quartzite, natural stone">A local fabricator or supplier. We connect you, or you bring your own.</td></tr>
+      <tr><td data-label="Who does what">Who measures</td><td data-label="Stainless steel, FENIX, ARPA">Drawn with the cabinet drawings</td><td data-label="Stone: Dekton, quartz, quartzite, natural stone">The fabricator measures the installed cabinets</td></tr>
+      <tr><td data-label="Who does what">When it goes in</td><td data-label="Stainless steel, FENIX, ARPA">Arrives with the kitchen</td><td data-label="Stone: Dekton, quartz, quartzite, natural stone">After the cabinets are in; the fabricator returns to install it</td></tr>
+      <tr><td data-label="Who does what">Where it shows</td><td data-label="Stainless steel, FENIX, ARPA">Quoted with the cabinets</td><td data-label="Stone: Dekton, quartz, quartzite, natural stone">A separate quote from the shop that cuts it</td></tr>
+    </tbody></table>
+    <p>Not sure which group fits? A designer goes through the surfaces with you on a 30-minute call, the step after the estimate in <a href="https://cornerrenovation.com/how-it-works">how it works</a>.</p>
+    <div class="cta"><a class="ui-button" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a></div>
+    <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f499419417c9e95b709bc_6a9ad16985d0bbcfff414631_image%2520261.webp" alt="Up close, the shaped timber pull meets the softly textured edge of the stone countertop" width="1800" height="2600" loading="lazy"><figcaption>A solid wood pull shaped into the front meets the pale stone top in the same Dallas kitchen.</figcaption></figure>
+    <h2 id="who">Who do I buy the stone from, and can I use my own fabricator?</h2>
+    <p>Either works. We connect clients with local fabricators or suppliers, such as Cosentino partners (Dekton, Silestone) or a local stone shop. If you already have a fabricator you trust, the process is the same. They measure your installed cabinets, and we coordinate the technical drawings with them. If you want Corner to supply countertops, the choice is stainless steel, FENIX or ARPA, drawn and quoted with the cabinets.</p>
+    <h2 id="appliances">Do appliances come through you?</h2>
+    <p>No. Corner does not sell appliances, and they are listed separately in the estimate. Your designer helps you choose them. The cabinetry around them does come from us. Appliance details are approved with the design before production, and panel-ready models get fronts that match the kitchen. In Dallas, a panel-ready refrigerator lets the tall units read as one wall. Confirm appliance sizes early: they set cabinet width, depth, ventilation and door clearances.</p>
+    <div class="project">
+      <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f498f255475b7e05f6291_69fe459661020dd36ba24ddd_image%252085%2520(2).webp" alt="A full-height white Dekton backsplash with gray veining behind the range, between deep blue base cabinets" width="1800" height="2600" loading="lazy"></figure>
+      <div><h3>Pacific Palisades Japandi Kitchen with Curved Island</h3><p>The owners of this mid-century home wanted to keep the original flooring and the existing appliances, so we designed the kitchen around both. Oak framed fronts and deep blue uppers with fluted glass meet a white Dekton countertop and a full-height Dekton backsplash around the cooking area. Dekton is one of the surfaces we source through local partners.</p><p><a href="https://cornerrenovation.com/projects/pacific-palisades-japandi-kitchen-with-curved-island">See the project</a></p></div>
+    </div>
+    <div class="reviews-block">
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e859da97f8766461051d_gstars.svg" loading="lazy" alt="Five stars on Google" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"Corner's team is professional, meticulous in every detail, and kept us in the loop throughout the process."</p></div>
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e85905e932df3735c897_hstars.svg" loading="lazy" alt="Five stars on Houzz" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"I highly recommend Corner for their high-quality service and eco-friendly approach."</p></div>
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e8595b57fb0556d7fc85_yelp-stars.svg" loading="lazy" alt="Five stars on Yelp" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"We absolutely adore our new kitchen and gladly recommend CORNER to anyone seeking exceptional results."</p></div>
+    </div>
+    <h2 id="faq">Questions people ask next</h2>
+    <div class="faq">
+      <details><summary><h3>Are countertops included in the kitchen price?</h3></summary><p>No. The kitchen price includes all fronts, boxes, hardware and shipping. Countertops, appliances, installation and construction work are listed separately. Stone is quoted by your local fabricator. A stainless steel, FENIX or ARPA top from Corner is quoted together with the cabinets. <a href="/pricing">How the price is built</a> covers the rest.</p></details>
+      <details><summary><h3>Should I choose Dekton, quartz or natural stone?</h3></summary><p>Dekton is sintered at high temperature and pressure into a dense, non-porous slab. It resists heat, scratching and staining, which suits busy kitchens. Quartz such as Silestone gives consistent color and veining with strong stain resistance, for the look of stone without the upkeep of many marbles. Natural stone and quartzite come through the same local fabricator; the San Mateo kitchen pairs sage green fronts with Jade Green quartzite. Your designer helps with the selection, and the fabricator prices the slab.</p></details>
+      <details><summary><h3>Can the backsplash be the same slab, up the wall?</h3></summary><p>Yes, and the same fabricator handles it with the countertop. In Pacific Palisades a full-height Dekton backsplash frames the cooking area. In Schaumburg the Dekton countertop extends onto the backsplash, next to an integrated stainless steel sink. In Boston the countertop surface continues up into the hood.</p></details>
+      <details><summary><h3>Can I have a waterfall edge?</h3></summary><p>Yes. In Charlestown a waterfall edge carries the stone down the side of the island, against walnut fronts. Edge profile and thickness are set with the fabricator, who measures the installed cabinets before cutting. Tell your designer early: the island panels and overhang are drawn to carry the stone you choose.</p></details>
+      <details><summary><h3>Is a stainless steel countertop practical?</h3></summary><p>Yes, in the right place. Stainless steel resists water and heat completely, and over time it develops a soft patina of fine scratches instead of staining or chipping. That is why we use it in more functional or hospitality-inspired areas. Corner supplies stainless steel directly, so it is drawn and quoted with the cabinets.</p></details>
+    </div>
+    <section class="band">
+      <h2>Start with the cabinets. The stone follows.</h2>
+      <p>Book a 30-minute call to go through the surfaces with a designer, or get an estimate for your layout.</p>
+      <div class="cta"><a class="ui-button is-dark" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a><a class="ui-button" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a></div>
+    </section>
+    <h2>Read more</h2>
+    <ul class="more"><li><a href="https://cornerrenovation.com/blog/countertop-coordination-with-cabinet-company">How the cabinet company and the fabricator work together</a></li><li><a href="https://cornerrenovation.com/blog/quartz-dekton-silestone-fenix-arpa-comparison">Quartz, Dekton, Silestone, FENIX and ARPA compared</a></li><li><a href="https://cornerrenovation.com/blog/a-simple-guide-to-choosing-your-kitchen-countertop">How to choose a countertop</a></li></ul>
+    <h2>Related questions</h2>
+    <ul class="related">
+      <li><a href="/installation">Who installs the kitchen?</a></li>
+      <li><a href="/samples">Can I get samples first?</a></li>
+      <li><a href="/lead-time">How long from order to delivery?</a></li>
+      <li><a href="/showroom">Is there a showroom?</a></li>
+      <li><a href="/pricing">How is the price built?</a></li>
+    </ul>
+  </article>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://cornerrenovation.com/countertops#faq", "mainEntity": [{"@type": "Question", "name": "Are countertops included in the kitchen price?", "acceptedAnswer": {"@type": "Answer", "text": "No. The kitchen price includes all fronts, boxes, hardware and shipping. Countertops, appliances, installation and construction work are listed separately. Stone is quoted by your local fabricator. A stainless steel, FENIX or ARPA top from Corner is quoted together with the cabinets. How the price is built covers the rest."}}, {"@type": "Question", "name": "Should I choose Dekton, quartz or natural stone?", "acceptedAnswer": {"@type": "Answer", "text": "Dekton is sintered at high temperature and pressure into a dense, non-porous slab. It resists heat, scratching and staining, which suits busy kitchens. Quartz such as Silestone gives consistent color and veining with strong stain resistance, for the look of stone without the upkeep of many marbles. Natural stone and quartzite come through the same local fabricator; the San Mateo kitchen pairs sage green fronts with Jade Green quartzite. Your designer helps with the selection, and the fabricator prices the slab."}}, {"@type": "Question", "name": "Can the backsplash be the same slab, up the wall?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and the same fabricator handles it with the countertop. In Pacific Palisades a full-height Dekton backsplash frames the cooking area. In Schaumburg the Dekton countertop extends onto the backsplash, next to an integrated stainless steel sink. In Boston the countertop surface continues up into the hood."}}, {"@type": "Question", "name": "Can I have a waterfall edge?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Charlestown a waterfall edge carries the stone down the side of the island, against walnut fronts. Edge profile and thickness are set with the fabricator, who measures the installed cabinets before cutting. Tell your designer early: the island panels and overhang are drawn to carry the stone you choose."}}, {"@type": "Question", "name": "Is a stainless steel countertop practical?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the right place. Stainless steel resists water and heat completely, and over time it develops a soft patina of fine scratches instead of staining or chipping. That is why we use it in more functional or hospitality-inspired areas. Corner supplies stainless steel directly, so it is drawn and quoted with the cabinets."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Corner","item":"https://cornerrenovation.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://cornerrenovation.com/how-it-works"},{"@type":"ListItem","position":3,"name":"Countertops","item":"https://cornerrenovation.com/countertops"}]}</script>
