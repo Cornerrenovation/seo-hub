@@ -121,6 +121,7 @@
 }
 @media (max-width:480px){#answer-page .ui-button{padding:12px 17px;margin-right:8px}
 }
+#answer-page .ap-sheet,#answer-page .ap-half+.ap-half{margin-top:-1px}
 /* against the site's own stylesheet */
 #answer-page h1,#answer-page h2,#answer-page h3{color:var(--fg);margin-top:0}#answer-page p,#answer-page blockquote{color:inherit}#answer-page a:not(.ui-button){border:0}#answer-page .ap-facts p,#answer-page .ap-note,#answer-page .ap-cap,#answer-page .ap-quote p,#answer-page .faq details p,#answer-page .ap-under,#answer-page .ap-cols p,#answer-page .ic-label,#answer-page #ic-why,#answer-page .ic-scale,#answer-page .ic-hint,#answer-page .ic-measure{color:var(--mut)}
 #answer-page p a,#answer-page li a,#answer-page td a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#answer-page .ap-next a,#answer-page .breadcrumb a{text-align:left;text-decoration:none}
