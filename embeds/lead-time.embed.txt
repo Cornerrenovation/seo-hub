@@ -3,7 +3,7 @@
 #answer-page{--fg:#1c1c1c;--mut:#5c5d56;--line:#d3d4cb;--tint:#e4e4dd}
 #answer-page{margin:0;background:#fff;color:var(--fg);font:18px/28px Switzer,"Helvetica Neue",Arial,sans-serif}
 #answer-page{display:block;max-width:none;margin:0;padding:0}
-#answer-page .ap-wrap{max-width:1420px;margin:0 auto;padding:0 6.75vw}
+#answer-page .ap-wrap{max-width:1728px;margin:0 auto;padding:0 6.75vw}
 #answer-page p{margin:0 0 20px;text-wrap:pretty}
 #answer-page a{color:var(--fg)}
 #answer-page img{display:block;max-width:none;width:100%;height:auto}
@@ -89,6 +89,8 @@
 #answer-page .ap-next li{margin:0;padding:0;border-top:1px solid var(--line)}
 #answer-page .ap-next a{display:block;padding:15px 0;font-size:16px;line-height:24px;text-decoration:none}
 #answer-page .ap-next a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:1729px){#answer-page .ap-half.is-right>div,#answer-page .ap-half.is-sheet figure{padding-left:calc(56.75vw - 864px)}
+}
 @media (max-width:860px){#answer-page .ap-wrap{padding:0 20px}
 #answer-page .ap-hero>.ap-wrap{padding-top:28px;padding-bottom:44px}
 #answer-page .breadcrumb{margin-bottom:28px}
