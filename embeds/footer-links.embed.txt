@@ -1,6 +1,7 @@
 <style>
 .footer-answers{display:flex;flex-direction:column;gap:10px}
 .footer-container:has(.footer-answers){width:100%}
+.footer-wrapper:has(.footer-answers){position:relative;z-index:2;margin-top:0;background-color:#fff}
 .main-grid-2.footer.inner-padding-small:has(.footer-answers){display:grid;width:100%;max-width:none;grid-template-rows:none;grid-auto-flow:row;grid-auto-rows:auto;grid-template-columns:minmax(0,1fr) auto auto auto auto minmax(150px,200px);column-gap:clamp(22px,8.9vw - 66px,64px);row-gap:56px;align-items:start;justify-items:start}
 .main-grid-2.footer:has(.footer-answers)>*{grid-area:auto!important;align-self:start!important;justify-self:start!important;margin:0!important;padding:0!important;width:auto;max-width:100%;text-align:left}
 .main-grid-2.footer:has(.footer-answers)>.content-wrapper{align-items:flex-start;gap:10px}
