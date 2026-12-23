@@ -1,0 +1,194 @@
+<style>
+#answer-page,#answer-page *{box-sizing:border-box}
+#answer-page{--bg:#fff;--fg:#1c1c1c;--mut:#6b645b;--line:#e3ddd3;--soft:#f6f4f0}
+#answer-page{margin:0;background:var(--bg);color:var(--fg);font:16px/24px Switzer,"Helvetica Neue",Arial,sans-serif}
+#answer-page{max-width:1120px;margin:auto;padding:24px 24px 64px}
+#answer-page .breadcrumb{font-size:14px;line-height:20px;color:var(--mut);margin:0 0 20px}
+#answer-page .breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#answer-page .breadcrumb li+li::before{content:"/";margin-right:6px;color:var(--line)}
+#answer-page .breadcrumb a{color:inherit}
+#answer-page h1{font-size:clamp(32px,4.2vw,50px);line-height:1.1;font-weight:400;margin:0 0 20px}
+#answer-page h2{font-size:31.5px;line-height:1.2;font-weight:400;margin:56px 0 16px}
+#answer-page h3{font-size:22px;line-height:1.3;font-weight:500;margin:32px 0 12px}
+#answer-page p{margin:0 0 16px}
+#answer-page .lead{font-size:20px;line-height:30px;max-width:720px}
+#answer-page a{color:var(--fg)}
+#answer-page img{max-width:100%;height:auto;display:block}
+#answer-page figure{margin:0}
+#answer-page figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+#answer-page figcaption{text-align:left;font-size:14px;line-height:20px;color:var(--mut);margin-top:8px}
+#answer-page .article-body>p,#answer-page .article-body>ul:not(.related),#answer-page .article-body>ol,#answer-page .article-body>.faq,#answer-page .split>div>p{max-width:760px}
+#answer-page .article-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 64px;align-items:center}
+#answer-page .article-hero .glance{grid-column:1/-1}
+#answer-page .is-wide img{aspect-ratio:4/3}
+#answer-page .is-pano img{aspect-ratio:20/9}
+#answer-page .split{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:0 64px;align-items:start;margin:64px 0 0}
+#answer-page .split h2{margin-top:0}
+#answer-page .split>figure{margin-top:6px}
+#answer-page .split>figure:not(.is-wide) img{aspect-ratio:1/1}
+#answer-page .split.is-long>figure img{aspect-ratio:4/5!important}
+#answer-page .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:40px 0 0}
+#answer-page .is-pano{margin:32px 0 0}
+#answer-page .ui-button{position:relative;display:inline-flex;align-items:center;gap:16px;background:none;border:0;border-radius:0;color:var(--fg);padding:11px 0;margin:0 40px 4px 0;font:500 20px/27px Switzer,"Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer}
+#answer-page .ui-button::before{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+#answer-page .ui-button.is-dark::before,#answer-page button.ui-button::before,#answer-page .ui-button:hover::before,#answer-page .ui-button:focus-visible::before{transform:none}
+#answer-page a.ui-button::after{content:"";width:36px;height:10px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 10'%3E%3Cpath d='M0 5h35M31 1l4 4-4 4' fill='none' stroke='%231c1c1c' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .35s}
+#answer-page a.ui-button:hover::after{transform:translateX(6px)}
+#answer-page .cta{margin:20px 0 0}
+#answer-page .band .ui-button{margin:0 20px 4px}
+#answer-page .glance{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0 8px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .glance p{margin:0;font-size:15px;line-height:22px}
+#answer-page .glance strong{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+#answer-page ol.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 16px}
+#answer-page ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px}
+#answer-page ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border:1px solid var(--fg);border-radius:50%;text-align:center;font-size:14px;line-height:26px}
+#answer-page .compare{width:100%;border-collapse:collapse;font-size:15px;line-height:22px;margin:0 0 16px}
+#answer-page .compare th,#answer-page .compare td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+#answer-page .compare th{font-weight:500}
+#answer-page .project{display:grid;grid-template-columns:372px minmax(0,1fr);gap:48px;align-items:center;background:var(--soft);border-radius:12px;padding:32px;margin:64px 0 0}
+#answer-page .project p{margin:0 0 12px}
+#answer-page .project h3{margin-top:0}
+#answer-page .reviews-block{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0 8px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .corner-reviews{text-align:center}
+#answer-page .corner-reviews img{height:44px;width:auto;margin:0 auto 12px}
+#answer-page .corner-reviews p{margin:0;font-size:15px;line-height:22px}
+#answer-page .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+#answer-page .faq summary{cursor:pointer}
+#answer-page .faq summary h3{display:inline;font-size:17px;line-height:24px;font-weight:500;margin:0}
+#answer-page .faq details p{margin:12px 0 4px}
+#answer-page .related li{margin:0;padding:0}
+#answer-page .related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;padding:0;margin:16px 0 0}
+#answer-page .related a{display:block;border:1px solid var(--line);padding:14px 16px;text-decoration:none;font-size:15px;line-height:22px}
+#answer-page .related a:hover{background:var(--soft)}
+#answer-page .band{background:var(--soft);padding:32px 24px;margin:56px 0 0;text-align:center}
+#answer-page .band h2{margin-top:0}
+@media (max-width:640px){#answer-page h2{font-size:26px;margin-top:44px}
+#answer-page .glance,#answer-page .reviews-block,#answer-page .related,#answer-page .project{grid-template-columns:minmax(0,1fr)}
+#answer-page .project{padding:20px;gap:20px}
+#answer-page .lead{font-size:18px;line-height:27px}
+}
+@media (max-width:640px){#answer-page .compare thead{display:none}
+#answer-page .compare tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+#answer-page .compare td{display:block;padding:2px 0;border:0}
+#answer-page .compare td::before{content:attr(data-label);display:block;font-weight:500;color:var(--mut);font-size:13px;line-height:18px}
+}
+#answer-page .more{list-style:none;padding:0;margin:0}
+#answer-page .more a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){#answer-page .article-hero,#answer-page .split{grid-template-columns:minmax(0,1fr);gap:28px 0}
+#answer-page .split{margin-top:44px}
+#answer-page .article-hero .hero-media img{aspect-ratio:4/3}
+#answer-page .article-hero .is-portrait img{aspect-ratio:4/5}
+#answer-page .split>figure img{aspect-ratio:4/3}
+}
+@media (max-width:640px){#answer-page{padding:24px 16px 64px}
+#answer-page .trio{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px}
+#answer-page .trio figure{scroll-snap-align:start}
+#answer-page .ui-button{font-size:18px;line-height:25px;margin-right:28px}
+#answer-page .band .ui-button{margin:0 12px 4px}
+}
+/* against the site's own stylesheet */
+#answer-page{padding-top:128px}#answer-page h1,#answer-page h2,#answer-page h3{color:var(--fg);max-width:none;letter-spacing:normal}
+#answer-page p a,#answer-page li a,#answer-page td a{text-decoration:underline;text-underline-offset:2px}#answer-page .related a,#answer-page .more a,#answer-page .breadcrumb a{text-align:left;text-decoration:none}
+#answer-page .breadcrumb li{padding:0;margin:0}#answer-page .ic label{font-weight:400;margin:0}#answer-page .corner-reviews{width:auto;max-width:none;padding:0;margin:0}#answer-page .corner-reviews p{width:auto;max-width:none;color:var(--fg)}#answer-page .corner-reviews img{height:44px;width:auto;margin:0 auto 12px;padding:0}#answer-page .reviews-block{height:auto;max-width:none;width:auto}#answer-page .ui-button{text-align:left}#answer-page button.ui-button{background:none;color:var(--fg)}#answer-page a.ui-button{text-decoration:none}#answer-page .band p,#answer-page .band{max-width:none}
+@media (max-width:640px){#answer-page{padding-top:116px}}
+</style>
+<main id="answer-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://cornerrenovation.com/">Corner</a></li><li><a href="https://cornerrenovation.com/how-it-works">How it works</a></li><li>Pricing</li></ol></nav>
+  <header class="article-hero">
+    <div class="hero-text">
+    <h1>How is the price built, and what changes it?</h1>
+    <p class="lead">There is no list price. The price is built from your own layout, cabinet by cabinet and option by option, and it moves with room size, front material, storage hardware and delivery. It is fixed once the design is approved.</p>
+    <div class="cta"><a class="ui-button is-dark" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a><a class="ui-button" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a></div>
+    </div>
+    <figure class="hero-media is-portrait"><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49ad7cd15da2c5721cbe_6a04ebe371353ae62ff50ee0_image%2520166%2520(9).webp" alt="Metal drawer boxes open behind handleless walnut fronts" width="1800" height="2600" loading="eager" fetchpriority="high"><figcaption>Japandi Kitchen Retreat in Upstate New York. Each drawer box and mechanism is a line in the estimate.</figcaption></figure>
+    <div class="glance">
+      <p><strong>Included</strong>All fronts, boxes, hardware and shipping.</p>
+      <p><strong>Separate</strong>Countertops, appliances, installation and construction work.</p>
+      <p><strong>Fixed</strong>Itemized pricing with the detailed plans, then fixed.</p>
+    </div>
+  </header>
+  <article class="article-body">
+    <h2 id="itemized">How is the price built, line by line?</h2>
+    <p>It starts rough and gets exact. The instant estimate gives an initial figure from your style, layout, size and the features you want. You can come back and adjust it. On the call the designer fine-tunes it to your floor plan. You also see a completed project close to your size, with its real price, as on the <a href="https://cornerrenovation.com/kitchen-projects">projects page</a>.</p>
+    <p>The detailed plans then come with itemized pricing, down to the cost of every component, including drawer inserts. The estimate shows what is included and which items are priced separately. When a choice is open, the designer prices both directions side by side: two front materials, or a mechanism in and out. You see what you are paying more for.</p>
+    <p>Start with the instant estimate.</p>
+    <div class="cta"><a class="ui-button" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a></div>
+    <h2 id="moves">What moves the number?</h2>
+    <p>Every cabinet is made to order, so the price follows material and components, not a catalog size. Seven things move it.</p>
+    <ul>
+      <li><strong>Layout.</strong> Room size, corners, offsets and unusual angles.</li>
+      <li><strong>Tall cabinetry.</strong> Full-height walls and appliance towers.</li>
+      <li><strong>Front material.</strong> Wood veneer often costs more than laminate.</li>
+      <li><strong>Storage hardware.</strong> Pull-outs, internal drawers and corner mechanisms, each its own line.</li>
+      <li><strong>How the fronts open.</strong> It depends on the collection. Japandi kitchens have solid wood pulls or push-to-open fronts; Loft has a J-pull shaped into the front.</li>
+      <li><strong>Appliance integration.</strong> Panels, housings, ventilation and clearances.</li>
+      <li><strong>Delivery method.</strong> Sea freight is the default and costs less. Air freight is for urgent timelines.</li>
+    </ul>
+    <div class="trio">
+      <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49b10449db864c1b697c_67ff7ac372aefa0252c64b52_Corner%2520Renovations%2520Dec2024%2520(18)%25209.webp" alt="Open island drawers with trays and mesh baskets for small items" width="1800" height="2600" loading="lazy"><figcaption>Drawer organizers, Chicago.</figcaption></figure>
+      <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f498f255475b7e05f6295_69ff577c0e255f57a0ee6b92_image%252096%2520(3).webp" alt="Two swing-out shelves pulled out of a blue corner cabinet" width="1800" height="2600" loading="lazy"><figcaption>A swing-out corner unit, Pacific Palisades.</figcaption></figure>
+      <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49ad7cd15da2c5721cb4_6a04ebcdf93fed7bd1ab0ffb_image%2520166%2520(12).webp" alt="A pull-out shelf with a kettle and a toaster inside a walnut tall cabinet" width="1800" height="2600" loading="lazy"><figcaption>A pull-out coffee station, Upstate New York.</figcaption></figure>
+    </div>
+    <h2 id="included">What is included, and what is separate?</h2>
+    <p>In the price:</p>
+    <ul>
+      <li>All fronts, boxes and hardware.</li>
+      <li>Panels, fillers, toe kicks and the listed mechanisms.</li>
+      <li><a href="https://cornerrenovation.com/delivery-shipping">Shipping to your project address</a>. Freight, duties, tariffs and brokerage sit in that line, so the estimate is the price delivered to your door.</li>
+      <li>Technical drawings, assembly drawings and installation instructions for your installer.</li>
+      <li>Pre-assembly at the factory before it ships.</li>
+      <li>A 20-year warranty on cabinets and hardware against manufacturer's defects.</li>
+      <li>A pre-installation walkthrough with you and your contractor.</li>
+    </ul>
+    <p>Priced separately:</p>
+    <ul>
+      <li>Countertops. Stone is fabricated and installed locally; see <a href="/countertops">who supplies the countertops</a>.</li>
+      <li>Appliances. Corner does not sell them; your designer helps you choose.</li>
+      <li>Installation, $5,000 to $10,000 by kitchen size. The installer quotes from the plans and you pay them directly. See <a href="/installation">who installs the kitchen</a>.</li>
+      <li>Plumbing, electrical, flooring, construction work and permits.</li>
+      <li>Expedited air freight, shown as an option when timing matters.</li>
+    </ul>
+    <div class="split"><div>
+    <h2 id="fixed">Is the price fixed, and when does it stop moving?</h2>
+    <p>The instant estimate is an initial figure. In the design stage your designer prepares a <a href="https://cornerrenovation.com/how-it-works">detailed quote</a>. It comes with up to three design and quote modifications, detailed plans with itemized pricing, then a final dimensions confirmation. From there the price is fixed. Only scope changes you make move it, and each one shows as a line. Make them before technical approval; production dimensions are locked after it.</p>
+    </div>
+    <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49ad7cd15da2c5721cad_6a04eaebdfb8704364c1a5ac_image%2520166%2520(4).webp" alt="A walnut island with a white countertop and three white stools, in front of walnut tall cabinets and a stainless refrigerator" width="1800" height="2600" loading="lazy"><figcaption>The Upstate New York island grew from a small prep zone to seating for four during the design stage.</figcaption></figure></div>
+    <h2 id="payments">How do the deposit and payments work?</h2>
+    <p>In steps. A $500 design deposit reserves your spot and brings the samples, your layout and the 3D renders. It is refundable. A second deposit opens the design finalization and is credited toward the final cost. At order, the deposits already made come off the final payment.</p>
+    <div class="project">
+      <figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f499219417c9e95b709a4_6a9ad142b35db938d1eeb88a_image%2520214%2520(3).webp" alt="From the dining area, the kitchen island sits at the center of the open plan, with the living space visible beyond" width="1800" height="2600" loading="lazy"></figure>
+      <div><h3>Oak Japandi Kitchen in Dallas</h3><p>The owners wanted wood in a natural shade with no noticeable undertones, so after looking at samples they settled on oak veneer. The kitchen price covered all fronts, boxes, hardware and shipping. The owners chose the stone countertop themselves and bought the panel-ready refrigerator separately. We made the panels for it.</p><p><a href="https://cornerrenovation.com/projects/oak-japandi-kitchen-in-dallas">See the project</a></p></div>
+    </div>
+    <div class="reviews-block">
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e859da97f8766461051d_gstars.svg" loading="lazy" alt="Five stars on Google" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"Corner's team is professional, meticulous in every detail, and kept us in the loop throughout the process."</p></div>
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e85905e932df3735c897_hstars.svg" loading="lazy" alt="Five stars on Houzz" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"I highly recommend Corner for their high-quality service and eco-friendly approach."</p></div>
+      <div class="corner-reviews"><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6474e8595b57fb0556d7fc85_yelp-stars.svg" loading="lazy" alt="Five stars on Yelp" class="image-logo-ticker side-margin-20px"><p class="p-small text-black center-text">"We absolutely adore our new kitchen and gladly recommend CORNER to anyone seeking exceptional results."</p></div>
+    </div>
+    <h2 id="faq">Questions people ask next</h2>
+    <div class="faq">
+      <details><summary><h3>Are shipping, duties and tariffs in the estimate?</h3></summary><p>Yes, for US projects. Standard shipping is included in the estimate, and that line covers delivery to your project address with the freight, duties, tariffs, brokerage and import costs. You see the price delivered to your door instead of arranging import logistics yourself. Corner manufactures through partner facilities in Ukraine and Poland and ships by sea as the default.</p></details>
+      <details><summary><h3>Do handles, drawers and pull-outs change the price?</h3></summary><p>Yes, each is a line in the estimate. The total moves with cabinet layout, internal storage and the services you select. The itemized pricing shows the cost of every component, down to drawer inserts, so you can leave one out. Interior organizers and pull-outs are among the <a href="https://cornerrenovation.com/features">options</a>.</p></details>
+      <details><summary><h3>Which costs more: wood veneer, stained oak or laminate?</h3></summary><p>Veneer usually sits above laminate, because it is a real wood surface that needs finish control and grain planning. Laminate lowers cost most on solid colors, interiors and secondary zones. If the aim is a warm brown kitchen and walnut itself is not the point, <a href="https://cornerrenovation.com/blog/oak-vs-walnut-for-japandi-kitchens">stained oak</a> offers a different price point. Each front is its own line in the itemized pricing.</p></details>
+      <details><summary><h3>Is installation in the price, and what does it cost?</h3></summary><p>Installation is priced separately and costs $5,000 to $10,000 depending on the size of the kitchen. You pay the installer directly: your own contractor, or one from Corner's network. The <a href="/installation#cost">installation calculator</a> shows the range for your size, and the installer sets the exact price from the plans.</p></details>
+      <details><summary><h3>How do I compare your estimate with a local cabinet maker's quote?</h3></summary><p>Line the scopes up first. Corner's price includes all fronts, boxes, hardware and shipping, and the shipping line already carries freight, duties, tariffs and brokerage. Countertops and installation are separate on both sides. Then compare the itemized lines one by one. The <a href="https://cornerrenovation.com/comparisons">comparison page</a> sets out the rest.</p></details>
+      <details><summary><h3>Do you have a trade or dealer program?</h3></summary><p>Yes, for designers, builders and real estate professionals. The kitchen is delivered to your client's home with the same itemized pricing as a homeowner project. Details and sign-up are on the <a href="https://cornerrenovation.com/trade">trade page</a>.</p></details>
+    </div>
+    <section class="band">
+      <h2>Get your own number.</h2>
+      <p>Start with the instant estimate from your layout, then book a 30-minute call to go through it with a designer.</p>
+      <div class="cta"><a class="ui-button is-dark" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a><a class="ui-button" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a></div>
+    </section>
+    <h2>Read more</h2>
+    <ul class="more"><li><a href="https://cornerrenovation.com/blog/kitchen-cabinet-quote-checklist">A checklist for comparing cabinet quotes</a></li><li><a href="https://cornerrenovation.com/blog/what-is-included-in-a-kitchen-cabinet-quote">What a cabinet quote includes</a></li><li><a href="https://cornerrenovation.com/blog/how-to-save-money-on-a-kitchen-renovation">How to save money on a renovation</a></li></ul>
+    <h2>Related questions</h2>
+    <ul class="related">
+      <li><a href="/installation">Who installs the kitchen?</a></li>
+      <li><a href="/samples">Can I get samples first?</a></li>
+      <li><a href="/lead-time">How long from order to delivery?</a></li>
+      <li><a href="/countertops">Do you supply countertops?</a></li>
+      <li><a href="/showroom">Is there a showroom?</a></li>
+    </ul>
+  </article>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://cornerrenovation.com/pricing#faq", "mainEntity": [{"@type": "Question", "name": "Are shipping, duties and tariffs in the estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for US projects. Standard shipping is included in the estimate, and that line covers delivery to your project address with the freight, duties, tariffs, brokerage and import costs. You see the price delivered to your door instead of arranging import logistics yourself. Corner manufactures through partner facilities in Ukraine and Poland and ships by sea as the default."}}, {"@type": "Question", "name": "Do handles, drawers and pull-outs change the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, each is a line in the estimate. The total moves with cabinet layout, internal storage and the services you select. The itemized pricing shows the cost of every component, down to drawer inserts, so you can leave one out. Interior organizers and pull-outs are among the options."}}, {"@type": "Question", "name": "Which costs more: wood veneer, stained oak or laminate?", "acceptedAnswer": {"@type": "Answer", "text": "Veneer usually sits above laminate, because it is a real wood surface that needs finish control and grain planning. Laminate lowers cost most on solid colors, interiors and secondary zones. If the aim is a warm brown kitchen and walnut itself is not the point, stained oak offers a different price point. Each front is its own line in the itemized pricing."}}, {"@type": "Question", "name": "Is installation in the price, and what does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Installation is priced separately and costs $5,000 to $10,000 depending on the size of the kitchen. You pay the installer directly: your own contractor, or one from Corner's network. The installation calculator shows the range for your size, and the installer sets the exact price from the plans."}}, {"@type": "Question", "name": "How do I compare your estimate with a local cabinet maker's quote?", "acceptedAnswer": {"@type": "Answer", "text": "Line the scopes up first. Corner's price includes all fronts, boxes, hardware and shipping, and the shipping line already carries freight, duties, tariffs and brokerage. Countertops and installation are separate on both sides. Then compare the itemized lines one by one. The comparison page sets out the rest."}}, {"@type": "Question", "name": "Do you have a trade or dealer program?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for designers, builders and real estate professionals. The kitchen is delivered to your client's home with the same itemized pricing as a homeowner project. Details and sign-up are on the trade page."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Corner","item":"https://cornerrenovation.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://cornerrenovation.com/how-it-works"},{"@type":"ListItem","position":3,"name":"Pricing","item":"https://cornerrenovation.com/pricing"}]}</script>
