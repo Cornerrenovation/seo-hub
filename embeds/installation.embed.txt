@@ -1,0 +1,283 @@
+<style>
+#answer-page,#answer-page *{box-sizing:border-box}
+#answer-page{--fg:#1c1c1c;--mut:#5c5d56;--line:#d3d4cb;--tint:#e4e4dd}
+#answer-page{margin:0;background:#fff;color:var(--fg);font:18px/28px Switzer,"Helvetica Neue",Arial,sans-serif}
+#answer-page{display:block;max-width:none;margin:0;padding:0}
+#answer-page .ap-wrap{max-width:1728px;margin:0 auto;padding:0 6.75vw}
+#answer-page p{margin:0 0 20px;text-wrap:pretty}
+#answer-page a{color:var(--fg)}
+#answer-page img{display:block;max-width:none;width:100%;height:auto}
+#answer-page .nb{white-space:nowrap}
+#answer-page figure{margin:0}
+#answer-page h1{font-size:clamp(38px,5.25vw,74px);line-height:1.07;font-weight:400;letter-spacing:-.012em;margin:0 0 28px;max-width:15.5em;text-wrap:balance}
+#answer-page h2{font-size:clamp(29px,3.28vw,46px);line-height:1.1;font-weight:400;letter-spacing:-.008em;margin:0;text-wrap:balance}
+#answer-page h3{font-size:20px;line-height:28px;font-weight:400;margin:0}
+#answer-page .breadcrumb{font-size:14px;line-height:20px;color:var(--mut);margin:0 0 40px}
+#answer-page .breadcrumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#answer-page .breadcrumb li+li::before{content:"/";margin-right:8px;opacity:.5}
+#answer-page .breadcrumb a{color:inherit}
+#answer-page h2[id],#answer-page details[id]{scroll-margin-top:120px}
+#answer-page .ui-button{display:inline-block;border:1px solid var(--fg);background:transparent;color:var(--fg);padding:12px 24px;margin:0 12px 12px 0;font:500 14px/20px Switzer,"Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;cursor:pointer;border-radius:0;transition:background .2s,color .2s}
+#answer-page .ui-button:hover,#answer-page .ui-button.is-dark{background:#303030;border-color:#303030;color:#fff}
+#answer-page .ui-button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+#answer-page .cta{margin:36px 0 -12px}
+#answer-page .ap-hero{background:var(--tint)}
+#answer-page .ap-hero>.ap-wrap{padding-top:40px;padding-bottom:64px}
+#answer-page .lead{font-size:20px;line-height:30px;max-width:640px;margin:0;text-wrap:pretty}
+#answer-page .ap-duo{display:grid;grid-template-columns:1fr 1fr}
+#answer-page .ap-duo img{height:clamp(440px,52vw,900px);object-fit:cover}
+#answer-page .ap-cap{font-size:14px;line-height:20px;color:var(--mut);margin:0;padding-top:16px}
+#answer-page .ap-cap a{color:inherit}
+#answer-page .ap-sheet{background:var(--tint)}
+#answer-page .ap-sheet>.ap-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:0 48px;align-items:end;padding-bottom:96px}
+#answer-page .ap-sheet figure{order:2}
+#answer-page .ap-sheet .ap-cap{padding:0}
+#answer-page .ap-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding-top:112px}
+#answer-page .ap-facts p{margin:0;color:var(--mut);font-size:16px;line-height:24px;max-width:290px}
+#answer-page .ap-facts strong{display:block;font-weight:400;font-size:clamp(24px,2.4vw,34px);line-height:1.15;color:var(--fg);margin:0 0 14px}
+#answer-page .ap-sec{padding:136px 0}
+#answer-page .ap-sec>.ap-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 8vw;align-items:start}
+#answer-page .ap-sec+.ap-sec,#answer-page .ap-quote+.ap-sec{padding-top:0}
+#answer-page .ap-note{color:var(--mut);font-size:16px;line-height:24px;margin:24px 0 0;max-width:400px}
+#answer-page .ap-rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+#answer-page .ap-rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:4px 32px;margin:0;padding:24px 0;border-top:1px solid var(--line);font-size:16px;line-height:24px;color:var(--mut)}
+#answer-page .ap-rows b{font-weight:400;font-size:20px;line-height:26px;color:var(--fg)}
+#answer-page .ap-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+#answer-page .ap-cols h3{margin:0 0 20px}
+#answer-page .ap-cols ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+#answer-page .ap-cols li{margin:0;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:24px}
+#answer-page .ap-cols p{margin:20px 0 0;font-size:16px;line-height:24px;color:var(--mut)}
+#answer-page .ap-bars p{display:flex;justify-content:space-between;gap:24px;margin:0 0 14px;font-size:clamp(22px,1.95vw,28px);line-height:1.25}
+#answer-page .ap-bars b{font-weight:400}
+#answer-page .ap-bars i{display:block;height:2px;background:var(--fg);margin:0 0 44px}
+#answer-page .ap-bars i.is-air{width:62%;margin-bottom:28px}
+#answer-page .ap-under{font-size:16px;line-height:24px;color:var(--mut);margin:0;max-width:440px}
+#answer-page .ap-half{display:grid;grid-template-columns:1fr 1fr;background:var(--tint)}
+#answer-page .ap-half figure{min-height:min(56vw,860px);position:relative}
+#answer-page .ap-half figure img{position:absolute;inset:0;height:100%;object-fit:cover}
+#answer-page .ap-half>div{align-self:center;padding:96px 6.75vw}
+#answer-page .ap-half>div>*{max-width:470px}
+#answer-page .ap-half h2{margin:0 0 28px}
+#answer-page .ap-half p{margin:0 0 16px}
+#answer-page .ap-half ul{margin:0;padding:0;list-style:none}
+#answer-page .ap-half li{margin:0;padding:12px 0;border-top:1px solid #cbccc2}
+#answer-page .ap-half li:last-child{border-bottom:1px solid #cbccc2}
+#answer-page .ap-half.is-right figure{order:2}
+#answer-page .ap-half.is-sheet figure{min-height:0;padding:96px 0 96px 6.75vw;display:flex;align-items:center}
+#answer-page .ap-half.is-sheet figure img{position:static;height:auto}
+#answer-page .ap-half.is-sheet{grid-template-columns:1.25fr 1fr}
+#answer-page .ap-pano img{height:clamp(300px,45vw,780px);object-fit:cover}
+#answer-page .ap-quote{padding:144px 0}
+#answer-page .ap-quote blockquote{margin:0;font-size:clamp(25px,3.05vw,42px);line-height:1.24;letter-spacing:-.008em;max-width:21em;border:0;padding:0;text-wrap:balance}
+#answer-page .ap-half.is-left-crop img{object-position:32% 50%}
+#answer-page .ap-quote p{margin:32px 0 0;font-size:16px;line-height:24px;color:var(--mut)}
+#answer-page .faq{border-bottom:1px solid var(--line)}
+#answer-page .faq details{border-top:1px solid var(--line)}
+#answer-page .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:32px;padding:22px 0}
+#answer-page .faq summary::-webkit-details-marker{display:none}
+#answer-page .faq summary::after{content:"";flex:none;width:15px;height:15px;margin-top:7px;background:linear-gradient(var(--fg),var(--fg)) center/15px 1px no-repeat,linear-gradient(var(--fg),var(--fg)) center/1px 15px no-repeat;transition:transform .25s}
+#answer-page .faq details[open] summary::after{transform:rotate(45deg)}
+#answer-page .faq summary:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+#answer-page .faq details p{margin:0;padding:0 48px 28px 0;font-size:16px;line-height:26px;color:var(--mut)}
+#answer-page .ap-band{background:var(--tint);padding:120px 0}
+#answer-page .ap-band h2{max-width:12em;margin:0 0 20px}
+#answer-page .ap-band p{max-width:520px;margin:0}
+#answer-page .ap-next{padding:112px 0 128px}
+#answer-page .ap-next>.ap-wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 8vw}
+#answer-page .ap-next h2{font-size:20px;line-height:28px;letter-spacing:0;margin:0 0 20px}
+#answer-page .ap-next ul{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+#answer-page .ap-next li{margin:0;padding:0;border-top:1px solid var(--line)}
+#answer-page .ap-next a{display:block;padding:15px 0;font-size:16px;line-height:24px;text-decoration:none}
+#answer-page .ap-next a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:1729px){#answer-page .ap-half.is-right>div,#answer-page .ap-half.is-sheet figure{padding-left:calc(56.75vw - 864px)}
+}
+@media (max-width:860px){#answer-page .ap-wrap{padding:0 20px}
+#answer-page .ap-hero>.ap-wrap{padding-top:28px;padding-bottom:44px}
+#answer-page .breadcrumb{margin-bottom:28px}
+#answer-page h1{margin-bottom:20px}
+#answer-page .lead{font-size:18px;line-height:27px}
+#answer-page .cta{margin-top:28px}
+#answer-page .ap-duo img{height:66vw}
+#answer-page .ap-facts{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:64px}
+#answer-page .ap-facts p{max-width:none}
+#answer-page .ap-facts strong{font-size:27px;margin-bottom:8px}
+#answer-page .ap-sec{padding:80px 0}
+#answer-page .ap-sec>.ap-wrap{grid-template-columns:minmax(0,1fr);gap:32px 0}
+#answer-page .ap-rows li{grid-template-columns:minmax(0,1fr);padding:20px 0}
+#answer-page .ap-cols{grid-template-columns:minmax(0,1fr);gap:44px 0}
+#answer-page .ap-half,#answer-page .ap-half.is-sheet{grid-template-columns:minmax(0,1fr)}
+#answer-page .ap-half figure{min-height:104vw}
+#answer-page .ap-half.is-right figure{order:0}
+#answer-page .ap-half>div{padding:52px 20px 64px}
+#answer-page .ap-half.is-sheet figure{padding:0}
+#answer-page .ap-sheet>.ap-wrap{grid-template-columns:minmax(0,1fr);padding-bottom:44px}
+#answer-page .ap-sheet figure{order:0}
+#answer-page .ap-sheet .ap-cap{padding-top:14px}
+#answer-page .ap-half h2{margin-bottom:20px}
+#answer-page .ap-pano img{height:62vw}
+#answer-page .ap-quote{padding:88px 0}
+#answer-page .ap-band{padding:80px 0}
+#answer-page .ap-next{padding:72px 0 80px}
+#answer-page .ap-next>.ap-wrap{grid-template-columns:minmax(0,1fr);gap:48px 0}
+#answer-page .faq details p{padding-right:16px}
+}
+@media (max-width:480px){#answer-page .ui-button{padding:12px 16px;margin-right:8px}
+}
+#answer-page .ic fieldset{border:0;padding:0;margin:0;min-width:0}
+#answer-page .ic legend{font-size:20px;line-height:28px;padding:0;margin:0 0 20px}
+#answer-page .ic-sizes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#answer-page .ic-sizes label,#answer-page .ic-extras label{position:relative;display:block;cursor:pointer}
+#answer-page .ic-sizes input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#answer-page .ic-sizes span{display:block;border:1px solid var(--line);padding:20px;font-size:15px;line-height:22px;color:var(--mut);transition:background .2s,color .2s}
+#answer-page .ic-sizes b{display:block;font-weight:400;font-size:20px;line-height:26px;color:inherit}
+#answer-page .ic-sizes span b{color:var(--fg)}
+#answer-page .ic-sizes input:checked+span{background:#303030;border-color:#303030;color:#d9dad2}
+#answer-page .ic-sizes input:checked+span b{color:#fff}
+#answer-page .ic-sizes input:focus-visible+span{outline:2px solid var(--fg);outline-offset:3px}
+#answer-page .ic-measure{font-size:16px;line-height:24px;color:var(--mut);margin:20px 0 0;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+#answer-page .ic-measure span{display:inline-flex;align-items:center;gap:10px}
+#answer-page .ic-measure input{width:72px;height:44px;border:1px solid var(--line);background:#fff;padding:0 10px;font-size:16px;line-height:24px;font-family:inherit;border-radius:0}
+#answer-page .ic-result{margin:48px 0;padding:0}
+#answer-page .ic-result p{margin:0}
+#answer-page .ic-label{font-size:16px;line-height:24px;color:var(--mut)}
+#answer-page .ic-range{font-size:clamp(34px,4.3vw,60px);line-height:1.1;letter-spacing:-.012em;margin:8px 0 28px!important;font-variant-numeric:tabular-nums}
+#answer-page .ic-bar{height:2px;background:var(--line);position:relative}
+#answer-page .ic-bar i{position:absolute;top:-1px;height:4px;left:40%;width:20%;background:var(--fg);transition:left .25s,width .25s}
+#answer-page .ic-scale{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--mut);margin:10px 0 20px!important}
+#answer-page #ic-why{font-size:16px;line-height:24px;color:var(--mut)}
+#answer-page .ic-more{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#answer-page .ic-more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;padding:20px 0;font-size:18px;line-height:26px}
+#answer-page .ic-more summary::-webkit-details-marker{display:none}
+#answer-page .ic-more summary::after{content:"";flex:none;width:15px;height:15px;margin-top:6px;background:linear-gradient(var(--fg),var(--fg)) center/15px 1px no-repeat,linear-gradient(var(--fg),var(--fg)) center/1px 15px no-repeat;transition:transform .25s}
+#answer-page .ic-more[open] summary::after{transform:rotate(45deg)}
+#answer-page .ic-more fieldset{padding:0 0 24px}
+#answer-page .ic-hint{font-size:16px;line-height:24px;color:var(--mut);margin:0 0 12px}
+#answer-page .ic-extras{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+#answer-page .ic-extras label{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px;line-height:22px}
+#answer-page .ic-extras input{width:20px;height:20px;margin:0;accent-color:#1c1c1c;flex:none}
+#answer-page .ic-actions{margin:20px 0 28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;font-size:16px}
+#answer-page .ic-actions .ui-button{margin:0;min-height:44px}
+#answer-page .ic.is-on .compare{display:none}
+#answer-page .compare{width:100%;border-collapse:collapse;font-size:16px;line-height:24px}
+#answer-page .compare th,#answer-page .compare td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);font-weight:400}
+@media (max-width:1480px){#answer-page .ic-ask{flex-basis:100%}
+}
+@media (max-width:640px){#answer-page .ic-extras{grid-template-columns:1fr}
+#answer-page .ic-sizes span{padding:16px 14px}
+#answer-page .ic-result{margin:36px 0}
+}
+@media (prefers-reduced-motion:reduce){#answer-page .ic-bar i{transition:none}
+}
+/* against the site's own stylesheet */
+#answer-page h1,#answer-page h2,#answer-page h3{color:var(--fg);margin-top:0}#answer-page p,#answer-page blockquote{color:inherit}#answer-page a:not(.ui-button){border:0}#answer-page .ap-facts p,#answer-page .ap-note,#answer-page .ap-cap,#answer-page .ap-quote p,#answer-page .faq details p,#answer-page .ap-under,#answer-page .ap-cols p,#answer-page .ic-label,#answer-page #ic-why,#answer-page .ic-scale,#answer-page .ic-hint,#answer-page .ic-measure{color:var(--mut)}
+#answer-page p a,#answer-page li a,#answer-page td a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}#answer-page .ap-next a,#answer-page .breadcrumb a{text-align:left;text-decoration:none}
+#answer-page .breadcrumb li{padding:0;margin:0}#answer-page .ic label{font-weight:400;margin-bottom:0}#answer-page a.ui-button{text-decoration:none}#answer-page .ap-hero>.ap-wrap{padding-top:136px}
+@media (max-width:860px){#answer-page .ap-hero>.ap-wrap{padding-top:108px}}
+</style>
+<main id="answer-page">
+<header class="ap-hero"><div class="ap-wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://cornerrenovation.com/">Corner</a></li><li><a href="https://cornerrenovation.com/how-it-works">How it works</a></li><li>Installation</li></ol></nav>
+<h1>Who installs the kitchen, and what does it cost?</h1>
+<p class="lead">Your own contractor, or an installer we connect you with. It costs $5,000 to $10,000 depending on the size of the kitchen, and you pay the installer directly.</p>
+<div class="cta"><a class="ui-button is-dark" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a><a class="ui-button" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a></div></div></header>
+<div class="ap-duo"><figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6adac0f24caf3659d583a191_68b02637002a68ffc51a731d_How%2520to%2520%25D0%25A1hoose%2520an%2520Installer%2520-%25201.webp" alt="An installer fitting a lift-up door on a matte green upper cabinet, with the tall cabinets already in place" width="1280" height="900" loading="eager" fetchpriority="high"></figure><figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f49b8797c9279feabdc34_66cd219823aae0abda14db11_david%2526sara-img-4.webp" alt="A kitchen with matte green cabinets, a white Dekton island and a kettle on the cooktop" width="1800" height="2500" loading="eager" fetchpriority="high"></figure></div>
+<div class="ap-wrap"><p class="ap-cap">David and Sara's kitchen, during the installation and after it.</p></div>
+<section class="ap-sec"><div class="ap-wrap"><div><h2 id="cost">What does installation cost?</h2><p class="ap-note">A planning range, not a quote. Your installer sets the exact price from the drawings.</p></div>
+<div><div class="ic" id="install-calculator">
+<form class="ic-form" hidden>
+<fieldset>
+<legend>How big is your kitchen?</legend>
+<div class="ic-sizes">
+<label><input type="radio" name="ic-size" value="small"><span><b>Small</b>under 100 sq ft</span></label>
+<label><input type="radio" name="ic-size" value="medium" checked><span><b>Medium</b>100 to 150 sq ft</span></label>
+<label><input type="radio" name="ic-size" value="large"><span><b>Large</b>151 to 250 sq ft</span></label>
+<label><input type="radio" name="ic-size" value="xl"><span><b>Extra large</b>over 250 sq ft</span></label>
+</div>
+<p class="ic-measure"><span class="ic-ask">Not sure? Enter the room in feet:</span>
+<span><label for="ic-l">Length</label><input id="ic-l" type="number" inputmode="decimal" min="1" max="99" step="any"></span>
+<span><label for="ic-w">Width</label><input id="ic-w" type="number" inputmode="decimal" min="1" max="99" step="any"></span>
+<output id="ic-area" for="ic-l ic-w"></output></p>
+</fieldset>
+<div class="ic-result" role="status" aria-live="polite">
+<p class="ic-label">Installation, paid to the installer</p>
+<p class="ic-range" id="ic-range">$7,000 to $8,000</p>
+<div class="ic-bar" aria-hidden="true"><i id="ic-fill"></i></div>
+<p class="ic-scale" aria-hidden="true"><span>$5,000</span><span>$10,000</span></p>
+<p id="ic-why">Assembling the cabinets, fitting and leveling them, and the final adjustments.</p>
+</div>
+<details class="ic-more"><summary>Need anything else done?</summary><fieldset aria-label="Other jobs">
+<p class="ic-hint">Priced on top. Tick yours and we add them to the message for your installer.</p>
+<div class="ic-extras">
+<label><input type="checkbox" value="removing the old kitchen"><span>Remove the old kitchen</span></label>
+<label><input type="checkbox" value="connecting plumbing and electrical"><span>Connect plumbing and electrical</span></label>
+<label><input type="checkbox" value="installing the appliances"><span>Install the appliances</span></label>
+<label><input type="checkbox" value="travel from another city"><span>Installer travels from another city</span></label>
+</div>
+</fieldset></details>
+<p class="ic-actions"><button type="button" class="ui-button" id="ic-copy">Copy for my contractor</button><span id="ic-copied" role="status"></span></p>
+</form>
+<table class="compare"><thead><tr><th>Kitchen size</th><th>Installation cost</th></tr></thead><tbody>
+<tr><td data-label="Kitchen size">Small, under 100 sq ft</td><td data-label="Installation cost">$5,000 to $6,000</td></tr>
+<tr><td data-label="Kitchen size">Medium, 100 to 150 sq ft</td><td data-label="Installation cost">$7,000 to $8,000</td></tr>
+<tr><td data-label="Kitchen size">Large, 151 to 250 sq ft</td><td data-label="Installation cost">$8,000 to $10,000</td></tr>
+<tr><td data-label="Kitchen size">Extra large, over 250 sq ft</td><td data-label="Installation cost">About $10,000, quoted from the plans</td></tr>
+</tbody></table>
+</div></div></div></section>
+<section class="ap-half"><figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101a4324ca8ec/6b1f499319417c9e95b709af_6a9ad155029c67c4492521d6_image%2520220%2520(5).webp" alt="An oak island with a stone top and seating along one side, in front of tall oak cabinets" width="1800" height="2600" loading="lazy"></figure><div><h2 id="contractor">What does my contractor get from you?</h2><ul><li>Drawings of your kitchen, cabinet by cabinet</li><li>Assembly drawings and written instructions</li><li>A walkthrough call before the work starts</li><li>Help while the kitchen goes in</li></ul><p class="ap-cap">In the photo: <a href="https://cornerrenovation.com/projects/oak-japandi-kitchen-in-dallas">Oak Japandi Kitchen in Arlington, Texas</a></p></div></section>
+<section class="ap-sec"><div class="ap-wrap"><div><h2 id="who">Who installs the kitchen, and who does the rest?</h2></div>
+<div><ul class="ap-rows"><li><b>Corner</b><span>Design, drawings, cabinets, hardware and delivery to your door</span></li><li><b>Your installer</b><span>Assembling and fitting the cabinets</span></li><li><b>Your contractor</b><span>Plumbing, electrical, gas, walls and floors</span></li><li><b>A local stone shop</b><span>The <a href="/countertops">countertop</a> and the backsplash</span></li><li><b>You</b><span>The appliances. We help you choose them</span></li></ul></div></div></section>
+<section class="ap-half is-right"><figure><img src="https://cdn.prod.website-files.com/6398f32a2fc101680a4ca8df/6b2d61736656c3e24ea8cae9_newton-oak-kitchen-island-corner-ovens.webp" alt="The rounded corner of an oak island with a veined stone top, beside tall oak cabinets with two built-in ovens" width="1365" height="2048" loading="lazy"></figure><div><h2 id="stages">How does the installation run?</h2><ul><li>The site is measured before production</li><li>All parts arrive in one delivery</li><li>The installer assembles and fits the cabinets</li><li>The countertop goes in last</li></ul><p class="ap-cap">In the photo: <a href="https://cornerrenovation.com/projects/scandinavian-oak-home-in-boston">Scandinavian Oak Home in Newton, Massachusetts</a></p></div></section>
+<section class="ap-quote"><div class="ap-wrap"><blockquote>&ldquo;Corner's team is professional, meticulous in every detail, and kept us in the loop throughout the process.&rdquo;</blockquote><p>Client review on Google</p></div></section>
+<section class="ap-sec"><div class="ap-wrap"><div><h2 id="faq">Questions people ask next</h2></div>
+<div><div class="faq">
+<details><summary><h3>What does installation cost, and is it included in the price?</h3></summary><p>Between $5,000 and $10,000, and it is not included in the estimate. A small kitchen runs $5,000 to $6,000, a medium one $7,000 to $8,000, a large one $8,000 to $10,000. The price follows the number of cabinets to assemble, fit and level, and rates vary by city. You contract and pay the installer directly, and they set the exact price from the plans. Ask for their quote before you place the order, so the whole budget is on the table at once.</p></details>
+<details><summary><h3>What is not in the installation price?</h3></summary><p>Demolition, plumbing, electrical work, appliances, the countertop and an installer's travel are priced separately. The estimate from Corner covers the cabinets, hardware and shipping to your address.</p></details>
+<details><summary><h3>Do you take the measurements, or do I?</h3></summary><p>Before the order is final, you or your contractor measure the site following our instructions, or an installer from our network does it. The final dimensions are confirmed before production, and we build in fillers because walls in US homes are rarely straight.</p></details>
+<details><summary><h3>Can my own contractor install it, and what support do they get?</h3></summary><p>Yes. They get drawings of your kitchen, cabinet by cabinet, with detailed assembly drawings and installation instructions written for the installer. Before the work starts there is a walkthrough with us, and we help every step of the way during the install. Before production they can also take the final site measurements following our instructions.</p></details>
+<details><summary><h3>Can you recommend installers near me who have installed your kitchens before?</h3></summary><p>Yes. We connect you with an installer from our network; you contract and pay them directly and they quote from the plans. The search starts at the design deposit stage, so the installer is lined up before production.</p></details>
+<details id="arrives"><summary><h3>What arrives, and in what state?</h3></summary><p>Flat-packed, in most cases. Before it ships we assemble the whole kitchen once in the factory to check that every part fits, then take it apart and pack it. Every part arrives together. In some cases components ship assembled, depending on logistics and project conditions. Your installer assembles and fits the cabinets from the assembly drawings.</p></details>
+<details><summary><h3>What if something arrives damaged or missing?</h3></summary><p>Inspect the boxes on arrival and again after unpacking. If anything is damaged in transit or missing, email us photos within 72 hours. We repair or replace it at no cost and pay for the expedited shipping, under our <a href="https://cornerrenovation.com/cornerterms">terms</a>.</p></details>
+<details><summary><h3>When is the countertop fitted?</h3></summary><p>After the cabinets are in. The stone fabricator measures them and returns with the countertop, often in about 2 to 3 weeks, depending on the fabricator and the material. More on the <a href="/countertops">countertops page</a>.</p></details>
+<details><summary><h3>What if something fails after the kitchen is in?</h3></summary><p>Cabinets and hardware carry a 20-year warranty against manufacturer's defects, structural damage included. It does not cover wear from use or damage from the installation itself. The <a href="https://cornerrenovation.com/cornerterms">terms</a> set out both.</p></details>
+<details><summary><h3>Should the floors and demolition be done before the cabinets arrive?</h3></summary><p>Plan the site work first and the cabinets after it. The kitchen ships to your project or construction address. Delivery can be timed around your site work, within reason. Stone is measured after the cabinets are installed.</p></details>
+</div></div></div></section>
+<section class="ap-band"><div class="ap-wrap"><h2>Bring your contractor to the first call</h2><p>Thirty minutes on a video call, with your floor plan on the screen.</p><div class="cta"><a class="ui-button is-dark" href="https://calendly.com/cornerrenovation/30min">Book a meeting</a><a class="ui-button" href="https://cornerrenovation.com/instant-estimate">Get an estimate</a></div></div></section>
+<section class="ap-next"><div class="ap-wrap"><div><h2 id="related">Related questions</h2><ul><li><a href="/samples">Can I get samples first?</a></li><li><a href="/lead-time">How long from order to delivery?</a></li><li><a href="/countertops">Do you supply countertops?</a></li><li><a href="/showroom">Is there a showroom?</a></li><li><a href="/pricing">How is the price built?</a></li></ul></div><div><h2 id="more">Read more</h2><ul><li><a href="https://cornerrenovation.com/blog/european-cabinet-installation">What your contractor needs to know about European cabinets</a></li><li><a href="https://cornerrenovation.com/blog/choose-kitchen-installer">How to choose a kitchen installer</a></li><li><a href="https://cornerrenovation.com/blog/cabinets-or-flooring-first">Cabinets or flooring first?</a></li></ul></div></div></section>
+</main>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://cornerrenovation.com/installation#faq", "mainEntity": [{"@type": "Question", "name": "What does installation cost, and is it included in the price?", "acceptedAnswer": {"@type": "Answer", "text": "Between $5,000 and $10,000, and it is not included in the estimate. A small kitchen runs $5,000 to $6,000, a medium one $7,000 to $8,000, a large one $8,000 to $10,000. The price follows the number of cabinets to assemble, fit and level, and rates vary by city. You contract and pay the installer directly, and they set the exact price from the plans. Ask for their quote before you place the order, so the whole budget is on the table at once."}}, {"@type": "Question", "name": "What is not in the installation price?", "acceptedAnswer": {"@type": "Answer", "text": "Demolition, plumbing, electrical work, appliances, the countertop and an installer's travel are priced separately. The estimate from Corner covers the cabinets, hardware and shipping to your address."}}, {"@type": "Question", "name": "Do you take the measurements, or do I?", "acceptedAnswer": {"@type": "Answer", "text": "Before the order is final, you or your contractor measure the site following our instructions, or an installer from our network does it. The final dimensions are confirmed before production, and we build in fillers because walls in US homes are rarely straight."}}, {"@type": "Question", "name": "Can my own contractor install it, and what support do they get?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They get drawings of your kitchen, cabinet by cabinet, with detailed assembly drawings and installation instructions written for the installer. Before the work starts there is a walkthrough with us, and we help every step of the way during the install. Before production they can also take the final site measurements following our instructions."}}, {"@type": "Question", "name": "Can you recommend installers near me who have installed your kitchens before?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We connect you with an installer from our network; you contract and pay them directly and they quote from the plans. The search starts at the design deposit stage, so the installer is lined up before production."}}, {"@type": "Question", "name": "What arrives, and in what state?", "acceptedAnswer": {"@type": "Answer", "text": "Flat-packed, in most cases. Before it ships we assemble the whole kitchen once in the factory to check that every part fits, then take it apart and pack it. Every part arrives together. In some cases components ship assembled, depending on logistics and project conditions. Your installer assembles and fits the cabinets from the assembly drawings."}}, {"@type": "Question", "name": "What if something arrives damaged or missing?", "acceptedAnswer": {"@type": "Answer", "text": "Inspect the boxes on arrival and again after unpacking. If anything is damaged in transit or missing, email us photos within 72 hours. We repair or replace it at no cost and pay for the expedited shipping, under our terms."}}, {"@type": "Question", "name": "When is the countertop fitted?", "acceptedAnswer": {"@type": "Answer", "text": "After the cabinets are in. The stone fabricator measures them and returns with the countertop, often in about 2 to 3 weeks, depending on the fabricator and the material. More on the countertops page."}}, {"@type": "Question", "name": "What if something fails after the kitchen is in?", "acceptedAnswer": {"@type": "Answer", "text": "Cabinets and hardware carry a 20-year warranty against manufacturer's defects, structural damage included. It does not cover wear from use or damage from the installation itself. The terms set out both."}}, {"@type": "Question", "name": "Should the floors and demolition be done before the cabinets arrive?", "acceptedAnswer": {"@type": "Answer", "text": "Plan the site work first and the cabinets after it. The kitchen ships to your project or construction address. Delivery can be timed around your site work, within reason. Stone is measured after the cabinets are installed."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Corner", "item": "https://cornerrenovation.com/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "https://cornerrenovation.com/how-it-works"}, {"@type": "ListItem", "position": 3, "name": "Installation", "item": "https://cornerrenovation.com/installation"}]}</script>
+<script>
+(function(){
+  // Ranges: Sales Playbook v1.2 and Kostya, 22 Dec 2026. Size steps: the kitchen quiz. The ticks are jobs outside the range (research/installer_scope_2026-12-22.md); they never change it.
+  var T={small:[5000,6000,'Small, under 100 sq ft'],medium:[7000,8000,'Medium, 100 to 150 sq ft'],large:[8000,10000,'Large, 151 to 250 sq ft'],xl:[10000,10000,'Extra large, over 250 sq ft']};
+  var root=document.getElementById('install-calculator');if(!root)return;
+  var f=root.querySelector('form'),$=function(i){return document.getElementById(i)},usd=function(n){return '$'+n.toLocaleString('en-US')};
+  root.classList.add('is-on');f.hidden=false;
+  function size(){return f.querySelector('[name=ic-size]:checked').value}
+  function ticks(){return [].map.call(f.querySelectorAll('.ic-extras input:checked'),function(i){return i.value})}
+  function range(s){return s==='xl'?'About '+usd(10000):usd(T[s][0])+' to '+usd(T[s][1])}
+  function draw(){
+    var s=size(),n=ticks().length,t=T[s];
+    $('ic-range').textContent=range(s);
+    var a=(t[0]-5000)/50,b=(t[1]-5000)/50;$('ic-fill').style.left=(s==='xl'?92:a)+'%';$('ic-fill').style.width=(s==='xl'?8:b-a)+'%';
+    $('ic-why').textContent=(s==='xl'?'Over 250 sq ft the installer prices from the plans, and it can go above this.':'Assembling the cabinets, fitting and leveling them, and the final adjustments.')+
+      (n?' Priced on top: '+ticks().join(', ')+'.':'');
+  }
+  function track(){(window.dataLayer=window.dataLayer||[]).push({event:'install_calculator',ic_size:size(),ic_extras:ticks().length})}
+  function area(){
+    var l=parseFloat($('ic-l').value),w=parseFloat($('ic-w').value),o=$('ic-area');
+    if(!(l>0&&w>0)){o.textContent='';return false}
+    var q=Math.round(l*w),s=q<100?'small':q<=150?'medium':q<=250?'large':'xl';
+    f.querySelector('[value='+s+']').checked=true;o.textContent=q+' sq ft';return true;
+  }
+  f.addEventListener('submit',function(e){e.preventDefault()});
+  f.addEventListener('input',function(e){if(e.target.type==='number'&&!area())return;if(e.target.type==='radio'){$('ic-l').value=$('ic-w').value='';$('ic-area').textContent=''}$('ic-copied').textContent='';draw()});
+  f.addEventListener('change',track);
+  $('ic-copy').addEventListener('click',function(){
+    var x=ticks(),m='Kitchen: '+T[size()][2]+'.\n'+'Planning range for assembly and installation: '+range(size())+'.\nThe cabinets arrive mostly flat-packed, with technical and assembly drawings.\nWhat would you charge to assemble, fit, level and adjust them?\n'+(x.length?'Please price separately: '+x.join(', ')+'.\n':'')+'https://cornerrenovation.com/installation';
+    function ok(){$('ic-copied').textContent='Copied. Paste it into a message.'}
+    function old(){var a=document.createElement('textarea');a.value=m;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();$('ic-copy').focus();r?ok():$('ic-copied').textContent='Copying is blocked in this browser.'}
+    navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(m).then(ok,old):old();
+  });
+  draw();
+})();
+</script>
